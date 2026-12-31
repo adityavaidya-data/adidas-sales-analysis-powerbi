@@ -2,7 +2,7 @@
 
 **Adidas sales grew four times in a year because the map grew.** This project looks at 9,648 rows of US sales from 2020 and 2021 to find out where the growth came from, and which sales keep the most profit.
 
-### [Interactive story](https://adityavaidya-data.github.io/adidas-sales-analysis-powerbi/) · [Report (PDF)](report/Adidas_Sales_Report.pdf) · [SQL](sql/02_analysis.sql)
+### [Interactive story](https://adityavaidya-data.github.io/adidas-sales-analysis-powerbi/) · [Report (PDF)](report/Adidas_Sales_Report.pdf) · [Power BI file](powerbi/Adidas_sales_dashboard.pbix) · [SQL](sql/02_analysis.sql)
 
 [![A US map filling up with Adidas sales](images/01_map.jpg)](https://adityavaidya-data.github.io/adidas-sales-analysis-powerbi/)
 
@@ -35,22 +35,28 @@ The missing states could be a real stop or a gap in the data. That should be che
 | ![Margin by region](images/04_regions.jpg) | ![Price and margin by state](images/05_price.jpg) |
 | ![Profit by product](images/06_products.jpg) | |
 
+## The Power BI dashboard
+
+![Adidas sales dashboard in Power BI](dashboard.png)
+
+Slicers for year, month and sales method change every chart on the page. [Download the file](powerbi/Adidas_sales_dashboard.pbix) and open it in Power BI Desktop.
+
 ## What's in this repository
 
 | Folder | What it holds |
 |---|---|
 | [`sql`](sql) | Setup and 14 business questions in MySQL |
 | [`report`](report) | Every question with its query, result and meaning |
+| [`powerbi`](powerbi) | The Power BI dashboard with the data inside |
 | [`docs`](docs) | The interactive story (plain HTML, CSS, JavaScript and WebGL) |
 | [`images`](images) | Charts used on this page |
-
-The Power BI dashboard has slicers for year, month and sales method, and shows sales by month, state, region, product and retailer.
 
 ## About the data
 
 - A practice dataset of Adidas sales in the US by six retailers, used for training. It is not from Adidas.
-- **Sales** are the price multiplied by the units sold. **Margin** is operating profit divided by sales.
-- 41 rows in New Mexico have no region and are counted in the West.
+- **Sales** are the price multiplied by the units sold. **Margin** is operating profit divided by sales, 36.9% in total. The dashboard card shows 42.3%, the simple average of the margin in every row.
+- The average price is $45.22 per row and $50.31 per unit sold.
+- 41 rows in New Mexico have no region. They are counted in the West here and shown as blank in the dashboard.
 - 2020 has sales from nine states and 2021 from 46, so the two years are always compared with old and new states apart.
 - State borders come from the [US Census Bureau](https://www.census.gov/).
 
